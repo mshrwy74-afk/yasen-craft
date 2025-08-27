@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>YassenCraft — موقع</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-dark:#050014;
+  --grad1:#7c3aed;
+  --grad2:#00e5ff;
+  --grad3:#ff1e8a;
+  --muted:#b9c3ea;
+  --white:#f4f7ff;
+}
+*{box-sizing:border-box}
+html,body{height:100%; margin:0; font-family:"Cairo",system-ui,Arial; -webkit-font-smoothing:antialiased}
+body{background:linear-gradient(180deg,#070617 0%, #050014 100%); color:var(--white); overflow:hidden}
+
+/* AURORA */
+.aurora{
+  position:fixed; inset:-20vmax; z-index:0; filter:blur(60px) saturate(140%);
+  background:
+    radial-gradient(40vmax 35vmax at 12% 20%, rgba(124,58,237,0.95), transparent 35%),
+    radial-gradient(40vmax 35vmax at 88% 18%, rgba(0,229,255,0.95), transparent 35%),
+    radial-gradient(55vmax 45vmax at 50% 92%, rgba(255,30,138,0.85), transparent 35%);
+  animation: aur 20s linear infinite alternate; opacity:.92;
+}
+@keyframes aur{ to{ transform: translateY(6vmax) translateX(-4vmax) rotate(3deg); } }
+
+/* SPLASH */
+#splash{
+  position:fixed; inset:0; z-index:999; display:flex; align-items:center; justify-content:center; flex-direction:column;
+  gap:18px; padding:28px; text-align:center; background:rgba(5,4,12,0.03);
+}
+.logo-wrap{ width:260px; height:260px; display:grid; place-items:center; position:relative; z-index:2; transform-origin:center; animation:logoEntrance .85s cubic-bezier(.2,.9,.3,1) both; }
+@keyframes logoEntrance{ from{ transform:scale(.6) rotate(-8deg); opacity:0 } 60{ transform:scale(1.06) rotate(4deg) } to{ transform:scale(1) rotate(0); opacity:1 } }
+
+.floaty{ animation:floaty 3.2s ease-in-out infinite; }
+@keyframes floaty{ 0%,100%{ transform: translateY(0) } 50%{ transform: translateY(-14px) } }
+
+.logo-img{ width:160px; height:auto; display:block; border-radius:18px; box-shadow: 0 20px 60px rgba(2,6,23,0.6) }
+
+.eye-right {
+  position:absolute; width:22px; height:22px; right:calc(50% - 22px); top:calc(50% - 48px);
+  transform-origin:center; transition:transform 120ms ease;
+}
+.eye-right.wink{ transform: scaleY(.08); }
+
+.eye-spark{ position:absolute; width:8px; height:4px; border-radius:50%; background:#fff; opacity:0; transform:translateY(0); transition:.25s; }
+.eye-spark.show{ opacity:1; transform:translateY(-6px) scale(1.06); }
+
+.brand { position:relative; z-index:2; margin-top:6px; }
+.brand svg { width:680px; max-width:90vw; height:98px; display:block; margin:0 auto; overflow:visible; }
+.brand svg text{ font-family:"Cairo", sans-serif; font-weight:900; font-size:48px; fill:transparent; stroke: url(#textGrad); stroke-width:1.8; stroke-linejoin:round; stroke-dasharray:700; stroke-dashoffset:700; filter: drop-shadow(0 12px 30px rgba(2,6,23,0.6)); }
+.revealText { animation: writeText 1200ms linear forwards; animation-delay: 700ms; }
+@keyframes writeText { to{ stroke-dashoffset:0; fill: url(#textFill); } }
+
+.shineRect{ position:absolute; left:-30%; top:0; height:100%; width:40%; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.8), rgba(255,255,255,0)); transform:skewX(-22deg); animation: shineSweep 1.4s ease 1 forwards; animation-delay:1.05s; z-index:3; pointer-events:none; mix-blend-mode: screen; }
+@keyframes shineSweep{ to{ left:120% } }
+
+.fade-out{ animation: fadeOut .55s ease forwards; }
+@keyframes fadeOut{ to{ opacity:0; transform: translateY(-8px) scale(.99); visibility:hidden } }
+
+/* MAIN content */
+#main{ display:none; min-height:100vh; position:relative; z-index:1; color:var(--white); padding:18px; box-sizing:border-box; overflow:auto; background: linear-gradient(180deg, rgba(5,4,12,0.04), rgba(2,2,6,0.02)); }
+header.main-head{ max-width:1100px; margin:18px auto; display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap }
+.logo-mini{ width:44px; height:44px; border-radius:10px; background: linear-gradient(135deg,var(--grad1), var(--grad3)); display:grid; place-items:center; font-weight:900 }
+nav a{ color:var(--muted); margin-inline:10px; text-decoration:none; font-weight:700 }
+
+.hero { max-width:1100px; margin:48px auto; text-align:right; padding:18px }
+.hero h1{ margin:0 0 8px; font-size:clamp(20px,4vw,36px) }
+.hero p{ color:var(--muted) }
+
+form input, form select{ width:100%; padding:12px; border-radius:8px; border:none; margin-bottom:8px }
+form button{ background:linear-gradient(135deg,#7c3aed,#ff1e8a); color:#fff; padding:12px; border:none; border-radius:10px; font-weight:900; cursor:pointer }
+
+footer{ max-width:1100px; margin:36px auto; padding:18px; color:var(--muted) }
+
+.whatsapp{ position:fixed; left:18px; bottom:18px; z-index:10; background:#25D366; color:#00120a; padding:12px 14px; border-radius:14px; text-decoration:none; font-weight:900; box-shadow: 0 8px 30px rgba(0,0,0,.35) }
+
+/* responsive */
+@media(max-width:520px){
+  .brand svg text{ font-size:28px }
+  .logo-wrap{ width:200px; height:200px }
+  header.main-head{ flex-direction:column; align-items:flex-start; gap:8px }
+  nav a{ margin:5px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"></div>
+
+<!-- SPLASH -->
+<div id="splash" role="dialog" aria-label="intro">
+  <div class="logo-wrap floaty" id="logoWrap" aria-hidden="false">
+    <img src="hh.jpg" alt="YassenCraft Logo" class="logo-img" id="logoImg">
+    <div class="eye-right" id="eyeRight" aria-hidden="true"></div>
+    <div class="eye-spark" id="eyeLeftSpark" style="left:calc(50% - 34px); top:calc(50% - 70px)"></div>
+  </div>
+
+  <div class="brand" aria-hidden="false">
+    <svg viewBox="0 0 700 120" preserveAspectRatio="xMidYMid meet" role="img" aria-label="YassenCraft">
+      <defs>
+        <linearGradient id="textGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="#00e5ff"/>
+          <stop offset="0.5" stop-color="#7c3aed"/>
+          <stop offset="1" stop-color="#ff1e8a"/>
+        </linearGradient>
+        <linearGradient id="textFill" x1="0" x2="1">
+          <stop offset="0" stop-color="#bff8ff"/>
+          <stop offset="1" stop-color="#f6d4ff"/>
+        </linearGradient>
+      </defs>
+      <text id="brandText" x="50%" y="66" text-anchor="middle">YassenCraft</text>
+    </svg>
+    <div class="shineRect" aria-hidden="true"></div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main" aria-hidden="true">
+  <header class="main-head">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <div class="logo-mini">YC</div>
+      <div>
+        <div style="font-weight:900">YassenCraft</div>
+        <div style="color:var(--muted); font-size:12px">تصميم وتطوير مواقع</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#services">الخدمات</a>
+      <a href="#contact">اطلب موقعك الآن</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>موقعك الاحترافي يبدأ من هنا</h1>
+    <p class="muted">مواقع سريعة، متجاوبة، ومظهر عصري — باقات مرنة تناسب كل مشروع.</p>
+  </section>
+
+  <section id="services" style="max-width:1100px;margin:0 auto;padding:18px">
+    <h2>الخدمات</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px">
+      <div style="background:rgba(255,255,255,0.03);padding:16px;border-radius:12px">موقع شخصي</div>
+      <div style="background:rgba(255,255,255,0.03);padding:16px;border-radius:12px">موقع لشركة صغيرة</div>
+      <div style="background:rgba(255,255,255,0.03);padding:16px;border-radius:12px">متجر إلكتروني</div>
+    </div>
+  </section>
+
+  <section id="contact" style="max-width:1100px;margin:18px auto;padding:18px">
+    <h2>اطلب موقعك الآن</h2>
+    <p>اضغط على الزر لفتح الفورم:</p>
+    <button id="openFormBtn" style="background:linear-gradient(135deg,#7c3aed,#ff1e8a); color:#fff; padding:12px 18px; border:none; border-radius:10px; font-weight:900; cursor:pointer;">افتح الفورم</button>
+
+    <form id="orderForm" style="display:none; flex-direction:column; gap:12px; max-width:400px; margin-top:12px;">
+      <input type="text" name="name" placeholder="اسمك" required>
+      <input type="tel" name="phone" placeholder="رقم التليفون" required>
+      <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+      <select name="websiteType" required>
+        <option value="">اختر نوع الموقع</option>
+        <option value="store">متجر إلكتروني</option>
+        <option value="personal">موقع شخصي</option>
+        <option value="business">موقع لشركة</option>
+        <option value="other">آخر</option>
+      </select>
+      <button type="submit">اطلب موقعك الآن</button>
+    </form>
+
+    <p id="successMessage" style="color:#0f0; display:none; margin-top:10px;">تم إرسال طلبك بنجاح! سنتواصل معك قريباً.</p>
+  </section>
+
+  <footer>
+    <small>© 2025 YassenCraft — جميع الحقوق محفوظة</small>
+  </footer>
+</div>
+
+<a class="whatsapp" href="https://wa.me/201061927815" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+
+<script>
+const SPLASH_DURATION = 6000;
+const splash = document.getElementById('splash');
+const main = document.getElementById('main');
+const eyeRight = document.getElementById('eyeRight');
+const eyeLeftSpark = document.getElementById('eyeLeftSpark');
+const brandText = document.getElementById('brandText');
+
+function animateTextSVG(){
+  const textEl = brandText;
+  const len = (textEl.getComputedTextLength) ? textEl.getComputedTextLength() : 700;
+  textEl.style.strokeDasharray = len;
+  textEl.style.strokeDashoffset = len;
+  textEl.classList.add('revealText');
+}
+
+setTimeout(()=> {
+  eyeRight.classList.add('wink');
+  setTimeout(()=> eyeRight.classList.remove('wink'), 160);
+  setTimeout(()=> { eyeLeftSpark.classList.add('show'); setTimeout(()=> eyeLeftSpark.classList.remove('show'), 700); }, 120);
+}, 900);
+
+setTimeout(()=> { eyeRight.classList.add('wink'); setTimeout(()=> eyeRight.classList.remove('wink'), 120); }, 1600);
+
+setTimeout(()=> animateTextSVG(), 720);
+
+setTimeout(()=> { splash.classList.add('fade-out'); }, SPLASH_DURATION - 600);
+setTimeout(()=> { splash.style.display = 'none'; main.style.display = 'block'; document.body.style.overflow = 'auto'; splash.setAttribute('aria-hidden','true'); main.setAttribute('aria-hidden','false'); }, SPLASH_DURATION + 120);
+
+splash.addEventListener('click', ()=> { splash.classList.add('fade-out'); setTimeout(()=> { splash.style.display = 'none'; main.style.display = 'block'; document.body.style.overflow = 'auto'; splash.setAttribute('aria-hidden','true'); main.setAttribute('aria-hidden','false'); }, 280); });
+
+if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  splash.style.display = 'none';
+  main.style.display = 'block';
+  document.body.style.overflow = 'auto';
+}
+
+// Form show button
+const openFormBtn = document.getElementById('openFormBtn');
+const orderForm = document.getElementById('orderForm');
+openFormBtn.addEventListener('click', ()=> {
+  orderForm.style.display = 'flex';
+  openFormBtn.style.display = 'none';
+  orderForm.scrollIntoView({behavior:"smooth"});
+});
+
+// Form submission
+const form = document.getElementById('orderForm');
+const successMessage = document.getElementById('successMessage');
+form.addEventListener('submit', function(e) {
+  e.preventDefault();
+  successMessage.style.display = 'block';
+  form.reset();
+});
+</script>
+</body>
+</html>
